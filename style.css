@@ -1,0 +1,358 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+  --sage-dark: #778873;
+  --sage-light: #A1BC98;
+  --sand: #DCCFC0;
+  --cream: #FDF6ED;
+
+  --text-dark: #4b5648;
+  --text-light: #6b7568;
+  --shadow: rgba(119, 136, 115, 0.18);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* BODY */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left,
+      rgba(161, 188, 152, 0.25),
+      transparent 35%),
+    radial-gradient(circle at bottom right,
+      rgba(220, 207, 192, 0.35),
+      transparent 30%),
+    var(--cream);
+
+  color: var(--text-dark);
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.site-header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  background: var(--sage-dark);
+  margin-bottom: 2rem;
+}
+
+.site-header h1 {
+  color: var(--cream);
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -1px;
+}
+
+.site-header p {
+  color: var(--sand);
+  font-size: 1rem;
+}
+
+/* MAIN CONTAINER */
+.app-container {
+  width: min(1000px, calc(100% - 3rem));
+  margin: auto;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  padding-bottom: 3rem;
+}
+
+/*  FORM + RESULT CARD */
+form#bmiForm,
+#resultCard {
+  flex: 1;
+  background: rgba(253, 246, 237, 0.92);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(161, 188, 152, 0.25);
+  border-radius: 28px;
+
+  padding: 2rem;
+
+  box-shadow:
+    0 20px 45px var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* FORM */
+fieldset {
+  border: none;
+}
+
+legend {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--sage-dark);
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  font: inherit;
+}
+
+input,
+select {
+  padding: 0.95rem 1rem;
+  margin-bottom: 1.2rem;
+
+  border-radius: 14px;
+  border: 1px solid rgba(119, 136, 115, 0.25);
+
+  background: white;
+
+  transition: 0.25s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--sage-dark);
+  box-shadow: 0 0 0 4px rgba(161, 188, 152, 0.25);
+}
+
+/* BUTTONS */
+button {
+  padding: 1rem;
+  border: none;
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  background: linear-gradient(
+    135deg,
+    var(--sage-dark),
+    var(--sage-light)
+  );
+
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(119, 136, 115, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#resetBtn {
+  margin-top: 0.75rem;
+
+  background: linear-gradient(
+    135deg,
+    var(--sand),
+    #c9b8a6
+  );
+
+  color: var(--text-dark);
+}
+
+/* RESULT CARD */
+.hidden {
+  display: none !important;
+}
+
+#resultCard {
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+
+  transition: 0.4s ease;
+}
+
+#resultCard::before {
+  content: "";
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.22);
+
+  top: -80px;
+  right: -80px;
+}
+
+#resultCard::after {
+  content: "";
+  position: absolute;
+
+  width: 140px;
+  height: 140px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  bottom: -40px;
+  left: -40px;
+}
+
+#resultCard h2,
+#resultCard h3,
+#resultCard p,
+#resultCard div {
+  position: relative;
+  z-index: 2;
+}
+
+#resultCard .bmi-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+#resultCard h2 {
+  margin-top: 1rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+#resultCard h3 {
+  font-size: 4rem;
+  margin: 0.75rem 0;
+  font-weight: 800;
+  letter-spacing: -3px;
+}
+
+#resultCard .category-badge {
+  display: inline-block;
+
+  padding: 0.65rem 1.2rem;
+  margin-bottom: 1rem;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  font-weight: 700;
+}
+
+#resultCard .message {
+  line-height: 1.8;
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+/* FOOTER */
+.site-footer {
+  margin-top: auto;
+
+  text-align: center;
+
+  padding: 1.5rem;
+
+  background: var(--sage-dark);
+
+  border-top: 1px solid rgba(119, 136, 115, 0.15);
+
+  color: var(--cream);
+  font-size: 0.9rem;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .app-container {
+    flex-direction: column;
+    width: calc(100% - 2rem);
+  }
+
+  form#bmiForm,
+  #resultCard {
+    width: 100%;
+  }
+
+  #resultCard {
+    min-height: auto;
+  }
+
+  .site-header h1 {
+    font-size: 2rem;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .site-header {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .site-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .site-header p {
+    font-size: 0.9rem;
+  }
+
+  form#bmiForm,
+  #resultCard {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+
+  legend {
+    font-size: 1.35rem;
+  }
+
+  #resultCard h3 {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  button {
+    padding: 0.9rem;
+  }
+
+  #resultCard h2 {
+    font-size: 1.5rem;
+  }
+
+  #resultCard h3 {
+    font-size: 2.5rem;
+  }
+}
